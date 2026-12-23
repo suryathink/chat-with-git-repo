@@ -1,0 +1,21 @@
+import "dotenv/config"; // must be first: loads .env before the Inngest client is created
+import express from "express";
+import { inngest, functions } from "./inngest/index.js";
+import { serve } from "inngest/express";
+
+const app = express();
+app.use(express.json());
+
+app.use("/api/inngest", serve({ client: inngest, functions }));
+
+const PORT = process.env.PORT;  
+
+app.get("/", (req, res) => {
+  res.send("Hello, World!");
+});
+
+
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
