@@ -2,7 +2,10 @@ import "dotenv/config"; // must be first: loads .env before the Inngest client i
 import express from "express";
 import { inngest, functions } from "./inngest/index.js";
 import { serve } from "inngest/express";
-
+/*
+command to run inngest dev server
+npx inngest-cli@latest dev -u http://localhost:3000/api/ingest
+*/
 const app = express();
 app.use(express.json());
 
