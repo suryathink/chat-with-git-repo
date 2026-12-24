@@ -2,6 +2,7 @@ import "dotenv/config"; // must be first: loads .env before the Inngest client i
 import express from "express";
 
 import indexRoutes from "./routes/index.routes.js";
+import chatRoutes from "./routes/chat.routes.js";
 
 import { inngest, functions } from "./inngest/index.js";
 import { serve } from "inngest/express";
@@ -23,6 +24,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/index", indexRoutes);
+app.use("/api/chat", chatRoutes);
 
 
 
