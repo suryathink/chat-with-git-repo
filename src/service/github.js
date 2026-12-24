@@ -126,7 +126,7 @@ export async function fetchRepoFiles(token, owner, repo) {
 
     files.push({
       path: item.path,
-      content: Buffer.from(blob.content, "base64").toString("utf8"),
+      content: Buffer.from(blob.content, "base64").toString("utf8"), // converting binary into readable format
     });
 
     if (files.length >= 200) break;

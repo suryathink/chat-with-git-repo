@@ -1,4 +1,5 @@
-import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters"; 
+// RecursiveCharacterTextSplitter -> chunks our text into smaller pieces for better processing
 
 export async function chunkFiles(files, repo) {
   const splitter = new RecursiveCharacterTextSplitter({
